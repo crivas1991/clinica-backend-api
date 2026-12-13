@@ -1,0 +1,11 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Respaldos y dumps de base de datos
+*.sql
+*.dump
+*.backup
