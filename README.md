@@ -9,6 +9,7 @@ API REST (Laravel + PostgreSQL) de la app interna de la clínica: pacientes, asi
 | Documento | Contenido |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | Reglas obligatorias (seguridad, convenciones, git) para personas y agentes de IA |
+| `clinica-infra` (repo hermano) | Docker Compose de producción, Caddy y respaldos |
 | `../../Documentación/Propuesta-Clinica.md` | Diseño completo: modelo de datos, endpoints, roles, despliegue y decisiones |
 | `../../Documentación/seeders/` | Migración y seeders ya preparados de departamentos (14) y distritos (262) |
 

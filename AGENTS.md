@@ -33,7 +33,7 @@ Comandos: siempre a través de Docker (`docker compose exec api php artisan …`
   - Rutas REST en plural y `kebab-case`: `/api/v1/patients`, `/api/v1/room-assignments`. Llaves del JSON en `snake_case`.
   - Variables, métodos y comentarios en inglés.
 - **Glosario obligatorio:** la traducción de cada término del negocio está en la sección *Glosario de nombres* de la propuesta. No inventes otra traducción; si falta un término, pregunta.
-- **Excepción: los estados van en español** (decisión del usuario), como valores `snake_case` sin tildes: `pendiente`, `en_espera`, `iniciada`, `completado`, `cancelado`. Definirlos como **Enums de PHP** respaldados por string (`enum RoomAssignmentStatus: string { case EnEspera = 'en_espera'; … }`), nunca como strings sueltos.
+- **Excepción: los estados van en español** (decisión del usuario), como valores `snake_case` sin tildes: `pendiente`, `en_espera`, `iniciada`, `completado`, `cancelado`, `no_asistio` (solo citas). Definirlos como **Enums de PHP** respaldados por string (`enum RoomAssignmentStatus: string { case EnEspera = 'en_espera'; … }`), nunca como strings sueltos.
 - **Lo que ve el usuario va en español:** mensajes de validación y errores (`lang/es`, `APP_LOCALE=es`), PDF y Excel. Zona horaria `America/El_Salvador`; moneda USD.
 - Rutas bajo `/api/v1`. Respuestas JSON; errores con el formato de Laravel `{ "message": "...", "errors": { ... } }`.
 - Validación **siempre** con Form Requests. Autorización **siempre** con Policies o permisos de spatie.
