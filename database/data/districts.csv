@@ -1,0 +1,263 @@
+department_code,name,municipality
+01,Ahuachapán,Ahuachapán Centro
+01,Apaneca,Ahuachapán Centro
+01,Atiquizaya,Ahuachapán Norte
+01,Concepción de Ataco,Ahuachapán Centro
+01,El Refugio,Ahuachapán Norte
+01,Guaymango,Ahuachapán Sur
+01,Jujutla,Ahuachapán Sur
+01,San Francisco Menéndez,Ahuachapán Sur
+01,San Lorenzo,Ahuachapán Norte
+01,San Pedro Puxtla,Ahuachapán Sur
+01,Tacuba,Ahuachapán Centro
+01,Turín,Ahuachapán Norte
+02,Candelaria de la Frontera,Santa Ana Oeste
+02,Chalchuapa,Santa Ana Oeste
+02,Coatepeque,Santa Ana Este
+02,El Congo,Santa Ana Este
+02,El Porvenir,Santa Ana Oeste
+02,Masahuat,Santa Ana Norte
+02,Metapán,Santa Ana Norte
+02,San Antonio Pajonal,Santa Ana Oeste
+02,San Sebastián Salitrillo,Santa Ana Oeste
+02,Santa Ana,Santa Ana Centro
+02,Santa Rosa Guachipilín,Santa Ana Norte
+02,Santiago de la Frontera,Santa Ana Oeste
+02,Texistepeque,Santa Ana Norte
+03,Acajutla,Sonsonate Oeste
+03,Armenia,Sonsonate Este
+03,Caluco,Sonsonate Este
+03,Cuisnahuat,Sonsonate Este
+03,Izalco,Sonsonate Este
+03,Juayúa,Sonsonate Norte
+03,Nahuizalco,Sonsonate Norte
+03,Nahulingo,Sonsonate Centro
+03,Salcoatitán,Sonsonate Norte
+03,San Antonio del Monte,Sonsonate Centro
+03,San Julián,Sonsonate Este
+03,Santa Catarina Masahuat,Sonsonate Norte
+03,Santa Isabel Ishuatán,Sonsonate Este
+03,Santo Domingo de Guzmán,Sonsonate Centro
+03,Sonsonate,Sonsonate Centro
+03,Sonzacate,Sonsonate Centro
+04,Agua Caliente,Chalatenango Centro
+04,Arcatao,Chalatenango Sur
+04,Azacualpa,Chalatenango Sur
+04,Cancasque,Chalatenango Sur
+04,Chalatenango,Chalatenango Sur
+04,Citalá,Chalatenango Norte
+04,Comalapa,Chalatenango Sur
+04,Concepción Quezaltepeque,Chalatenango Sur
+04,Dulce Nombre de María,Chalatenango Centro
+04,El Carrizal,Chalatenango Sur
+04,El Paraíso,Chalatenango Centro
+04,La Laguna,Chalatenango Sur
+04,La Palma,Chalatenango Norte
+04,La Reina,Chalatenango Centro
+04,Las Flores,Chalatenango Sur
+04,Las Vueltas,Chalatenango Sur
+04,Nombre de Jesús,Chalatenango Sur
+04,Nueva Concepción,Chalatenango Centro
+04,Nueva Trinidad,Chalatenango Sur
+04,Ojos de Agua,Chalatenango Sur
+04,Potonico,Chalatenango Sur
+04,San Antonio Los Ranchos,Chalatenango Sur
+04,San Antonio de la Cruz,Chalatenango Sur
+04,San Fernando,Chalatenango Centro
+04,San Francisco Lempa,Chalatenango Sur
+04,San Francisco Morazán,Chalatenango Centro
+04,San Ignacio,Chalatenango Norte
+04,San Isidro Labrador,Chalatenango Sur
+04,San Luis del Carmen,Chalatenango Sur
+04,San Miguel de Mercedes,Chalatenango Sur
+04,San Rafael,Chalatenango Centro
+04,Santa Rita,Chalatenango Centro
+04,Tejutla,Chalatenango Centro
+05,Antiguo Cuscatlán,La Libertad Este
+05,Chiltiupán,La Libertad Costa
+05,Ciudad Arce,La Libertad Centro
+05,Colón,La Libertad Oeste
+05,Comasagua,La Libertad Sur
+05,Huizúcar,La Libertad Este
+05,Jayaque,La Libertad Oeste
+05,Jicalapa,La Libertad Costa
+05,La Libertad,La Libertad Costa
+05,Nuevo Cuscatlán,La Libertad Este
+05,Quezaltepeque,La Libertad Norte
+05,Sacacoyo,La Libertad Oeste
+05,San José Villanueva,La Libertad Este
+05,San Juan Opico,La Libertad Centro
+05,San Matías,La Libertad Norte
+05,San Pablo Tacachico,La Libertad Norte
+05,Santa Tecla,La Libertad Sur
+05,Talnique,La Libertad Oeste
+05,Tamanique,La Libertad Costa
+05,Teotepeque,La Libertad Costa
+05,Tepecoyo,La Libertad Oeste
+05,Zaragoza,La Libertad Este
+06,Aguilares,San Salvador Norte
+06,Apopa,San Salvador Oeste
+06,Ayutuxtepeque,San Salvador Centro
+06,Ciudad Delgado,San Salvador Centro
+06,Cuscatancingo,San Salvador Centro
+06,El Paisnal,San Salvador Norte
+06,Guazapa,San Salvador Norte
+06,Ilopango,San Salvador Este
+06,Mejicanos,San Salvador Centro
+06,Nejapa,San Salvador Oeste
+06,Panchimalco,San Salvador Sur
+06,Rosario de Mora,San Salvador Sur
+06,San Marcos,San Salvador Sur
+06,San Martín,San Salvador Este
+06,San Salvador,San Salvador Centro
+06,Santiago Texacuangos,San Salvador Sur
+06,Santo Tomás,San Salvador Sur
+06,Soyapango,San Salvador Este
+06,Tonacatepeque,San Salvador Este
+07,Candelaria,Cuscatlán Sur
+07,Cojutepeque,Cuscatlán Sur
+07,El Carmen,Cuscatlán Sur
+07,El Rosario,Cuscatlán Sur
+07,Monte San Juan,Cuscatlán Sur
+07,Oratorio de Concepción,Cuscatlán Norte
+07,San Bartolomé Perulapía,Cuscatlán Norte
+07,San Cristóbal,Cuscatlán Sur
+07,San José Guayabal,Cuscatlán Norte
+07,San Pedro Perulapán,Cuscatlán Norte
+07,San Rafael Cedros,Cuscatlán Sur
+07,San Ramón,Cuscatlán Sur
+07,Santa Cruz Analquito,Cuscatlán Sur
+07,Santa Cruz Michapa,Cuscatlán Sur
+07,Suchitoto,Cuscatlán Norte
+07,Tenancingo,Cuscatlán Sur
+08,Cuyultitán,La Paz Oeste
+08,El Rosario,La Paz Centro
+08,Jerusalén,La Paz Centro
+08,Mercedes La Ceiba,La Paz Centro
+08,Olocuilta,La Paz Oeste
+08,Paraíso de Osorio,La Paz Centro
+08,San Antonio Masahuat,La Paz Centro
+08,San Emigdio,La Paz Centro
+08,San Francisco Chinameca,La Paz Oeste
+08,San Juan Nonualco,La Paz Este
+08,San Juan Talpa,La Paz Oeste
+08,San Juan Tepezontes,La Paz Centro
+08,San Luis La Herradura,La Paz Centro
+08,San Luis Talpa,La Paz Oeste
+08,San Miguel Tepezontes,La Paz Centro
+08,San Pedro Masahuat,La Paz Oeste
+08,San Pedro Nonualco,La Paz Centro
+08,San Rafael Obrajuelo,La Paz Este
+08,Santa María Ostuma,La Paz Centro
+08,Santiago Nonualco,La Paz Centro
+08,Tapalhuaca,La Paz Oeste
+08,Zacatecoluca,La Paz Este
+09,Cinquera,Cabañas Oeste
+09,Dolores,Cabañas Este
+09,Guacotecti,Cabañas Este
+09,Ilobasco,Cabañas Oeste
+09,Jutiapa,Cabañas Oeste
+09,San Isidro,Cabañas Este
+09,Sensuntepeque,Cabañas Este
+09,Tejutepeque,Cabañas Oeste
+09,Victoria,Cabañas Este
+10,Apastepeque,San Vicente Norte
+10,Guadalupe,San Vicente Sur
+10,San Cayetano Istepeque,San Vicente Sur
+10,San Esteban Catarina,San Vicente Norte
+10,San Ildefonso,San Vicente Norte
+10,San Lorenzo,San Vicente Norte
+10,San Sebastián,San Vicente Norte
+10,San Vicente,San Vicente Sur
+10,Santa Clara,San Vicente Norte
+10,Santo Domingo,San Vicente Norte
+10,Tecoluca,San Vicente Sur
+10,Tepetitán,San Vicente Sur
+10,Verapaz,San Vicente Sur
+11,Alegría,Usulután Norte
+11,Berlín,Usulután Norte
+11,California,Usulután Este
+11,Concepción Batres,Usulután Este
+11,El Triunfo,Usulután Norte
+11,Ereguayquín,Usulután Este
+11,Estanzuelas,Usulután Norte
+11,Jiquilisco,Usulután Oeste
+11,Jucuapa,Usulután Norte
+11,Jucuarán,Usulután Este
+11,Mercedes Umaña,Usulután Norte
+11,Nueva Granada,Usulután Norte
+11,Ozatlán,Usulután Este
+11,Puerto El Triunfo,Usulután Oeste
+11,San Agustín,Usulután Oeste
+11,San Buenaventura,Usulután Norte
+11,San Dionisio,Usulután Este
+11,San Francisco Javier,Usulután Oeste
+11,Santa Elena,Usulután Este
+11,Santa María,Usulután Este
+11,Santiago de María,Usulután Norte
+11,Tecapán,Usulután Este
+11,Usulután,Usulután Este
+12,Carolina,San Miguel Norte
+12,Chapeltique,San Miguel Norte
+12,Chinameca,San Miguel Oeste
+12,Chirilagua,San Miguel Centro
+12,Ciudad Barrios,San Miguel Norte
+12,Comacarán,San Miguel Centro
+12,El Tránsito,San Miguel Oeste
+12,Lolotique,San Miguel Oeste
+12,Moncagua,San Miguel Centro
+12,Nueva Guadalupe,San Miguel Oeste
+12,Nuevo Edén de San Juan,San Miguel Norte
+12,Quelepa,San Miguel Centro
+12,San Antonio,San Miguel Norte
+12,San Gerardo,San Miguel Norte
+12,San Jorge,San Miguel Oeste
+12,San Luis de la Reina,San Miguel Norte
+12,San Miguel,San Miguel Centro
+12,San Rafael Oriente,San Miguel Oeste
+12,Sesori,San Miguel Norte
+12,Uluazapa,San Miguel Centro
+13,Arambala,Morazán Norte
+13,Cacaopera,Morazán Norte
+13,Chilanga,Morazán Sur
+13,Corinto,Morazán Norte
+13,Delicias de Concepción,Morazán Sur
+13,El Divisadero,Morazán Sur
+13,El Rosario,Morazán Norte
+13,Gualococti,Morazán Sur
+13,Guatajiagua,Morazán Sur
+13,Joateca,Morazán Norte
+13,Jocoaitique,Morazán Norte
+13,Jocoro,Morazán Sur
+13,Lolotiquillo,Morazán Sur
+13,Meanguera,Morazán Norte
+13,Osicala,Morazán Sur
+13,Perquín,Morazán Norte
+13,San Carlos,Morazán Sur
+13,San Fernando,Morazán Norte
+13,San Francisco Gotera,Morazán Sur
+13,San Isidro,Morazán Norte
+13,San Simón,Morazán Sur
+13,Sensembra,Morazán Sur
+13,Sociedad,Morazán Sur
+13,Torola,Morazán Norte
+13,Yamabal,Morazán Sur
+13,Yoloaiquín,Morazán Sur
+14,Anamorós,La Unión Norte
+14,Bolívar,La Unión Norte
+14,Concepción de Oriente,La Unión Norte
+14,Conchagua,La Unión Sur
+14,El Carmen,La Unión Sur
+14,El Sauce,La Unión Norte
+14,Intipucá,La Unión Sur
+14,La Unión,La Unión Sur
+14,Lislique,La Unión Norte
+14,Meanguera del Golfo,La Unión Sur
+14,Nueva Esparta,La Unión Norte
+14,Pasaquina,La Unión Norte
+14,Polorós,La Unión Norte
+14,San Alejo,La Unión Sur
+14,San José,La Unión Norte
+14,Santa Rosa de Lima,La Unión Norte
+14,Yayantique,La Unión Sur
+14,Yucuaiquín,La Unión Sur

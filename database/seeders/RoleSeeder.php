@@ -1,0 +1,39 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+
+/**
+ * Roles and permissions. Each module adds its permissions here as it is built.
+ * Idempotent.
+ */
+class RoleSeeder extends Seeder
+{
+    /**
+     * @var array<string, list<string>> role => permissions
+     */
+    private const ROLES = [
+        'admin' => ['users.manage'],
+        'recepcion' => [],
+        'medico' => [],
+    ];
+
+    public function run(): void
+    {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        foreach (self::ROLES as $roleName => $permissions) {
+            $role = Role::findOrCreate($roleName);
+
+            foreach ($permissions as $permission) {
+                Permission::findOrCreate($permission);
+            }
+
+            $role->syncPermissions($permissions);
+        }
+    }
+}

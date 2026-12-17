@@ -1,0 +1,55 @@
+# Development environment for the API. Production lives in the clinica-infra repo.
+#
+# Database, two options (see README):
+#   - PostgreSQL installed on your machine (default): DB_HOST=host.docker.internal in .env.
+#   - PostgreSQL in Docker: COMPOSE_PROFILES=db and DB_HOST=db in .env.
+name: clinica-api
+
+services:
+  api:
+    build:
+      context: .
+      target: dev
+    # No env_file: Laravel reads .env from the mounted code. Injecting it as real environment
+    # variables would stop phpunit.xml from switching the tests to the clinica_test database.
+    ports:
+      # Only reachable from this machine. Change API_PORT in .env if it is taken.
+      - "127.0.0.1:${API_PORT:-8010}:8000"
+    volumes:
+      - .:/var/www/html
+      # vendor/ lives in a Docker volume: reading thousands of PHP files through the Windows/macOS
+      # shared folder made every request take several seconds. Install with:
+      #   docker compose run --rm api composer install
+      - vendor:/var/www/html/vendor
+    extra_hosts:
+      # Lets the container reach the PostgreSQL installed on the host (also on Linux).
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+        # Only waits for it when the "db" profile is enabled.
+        required: false
+
+  db:
+    image: postgres:18-alpine
+    # Optional: only started with COMPOSE_PROFILES=db (or `docker compose --profile db up -d`).
+    profiles: ["db"]
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Configurable host port so it does not collide with a local PostgreSQL install.
+      - "127.0.0.1:${DB_FORWARD_PORT:-5440}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/init-test-db.sh:/docker-entrypoint-initdb.d/10-test-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  vendor:
