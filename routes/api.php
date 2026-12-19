@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
+use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,7 +18,14 @@ Route::prefix('v1')->group(function () {
         Route::put('auth/password', [AuthController::class, 'changePassword'])->name('auth.password');
 
         Route::middleware('password.changed')->group(function () {
-            Route::get('branches', [BranchController::class, 'index'])->name('branches.index');
+            // Catalogs: every authenticated user may read them; only catalogs.manage may change them.
+            Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
+            Route::get('branches/options', [BranchController::class, 'options'])->name('branches.options');
+            Route::apiResource('branches', BranchController::class)->only(['index', 'show']);
+
+            Route::middleware('permission:catalogs.manage')->group(function () {
+                Route::apiResource('branches', BranchController::class)->only(['store', 'update']);
+            });
 
             // Users module: administrators only.
             Route::middleware('permission:users.manage')->group(function () {

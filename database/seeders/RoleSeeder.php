@@ -17,7 +17,7 @@ class RoleSeeder extends Seeder
      * @var array<string, list<string>> role => permissions
      */
     private const ROLES = [
-        'admin' => ['users.manage'],
+        'admin' => ['users.manage', 'catalogs.manage'],
         'recepcion' => [],
         'medico' => [],
     ];

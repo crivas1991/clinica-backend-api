@@ -242,10 +242,10 @@ it('does not reset the admin\'s own password through the users module', function
 
 // ---- Branches -------------------------------------------------------------------------------
 
-it('lists only active branches', function () {
+it('lists only active branches as options', function () {
     Branch::factory()->inactive()->create();
 
-    $this->withToken(adminToken())->getJson('/api/v1/branches')
+    $this->withToken(adminToken())->getJson('/api/v1/branches/options')
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.id', $this->branch->id);

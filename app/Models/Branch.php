@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsCatalog;
 use Database\Factories\BranchFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,16 +14,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Branch extends Model
 {
     /** @use HasFactory<BranchFactory> */
-    use HasFactory;
+    use HasFactory, IsCatalog;
 
     /**
-     * @return array<string, string>
+     * @return list<string>
      */
-    protected function casts(): array
+    protected function searchableColumns(): array
     {
-        return [
-            'is_active' => 'boolean',
-        ];
+        return ['code', 'name', 'address'];
     }
 
     /**
@@ -40,13 +38,5 @@ class Branch extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
-    }
-
-    /**
-     * @param  Builder<Branch>  $query
-     */
-    public function scopeActive(Builder $query): void
-    {
-        $query->where('is_active', true);
     }
 }

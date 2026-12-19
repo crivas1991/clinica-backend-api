@@ -143,6 +143,10 @@ return [
         'branch_ids.*' => 'sucursal',
         'is_active' => 'estado',
         'q' => 'búsqueda',
+        'code' => 'código',
+        'address' => 'dirección',
+        'district_id' => 'distrito',
+        'phone' => 'teléfono',
         'status' => 'estado',
     ],
 
