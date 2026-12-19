@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 beforeEach(function () {
     $this->seed(RoleSeeder::class);
 
-    $this->admin = User::factory()->create(['email' => 'admin@test.local', 'must_change_password' => false]);
+    $this->admin = User::factory()->create(['name' => 'Administrador Prueba', 'email' => 'admin@test.local', 'must_change_password' => false]);
     $this->admin->assignRole('admin');
     $this->branch = Branch::factory()->create();
 });

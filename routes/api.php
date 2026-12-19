@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\BranchController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\RoomController;
+use App\Http\Controllers\Api\V1\ServiceController;
 use App\Http\Controllers\Api\V1\SpecialtyController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\VisitReasonController;
@@ -32,6 +33,8 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('doctors', DoctorController::class)->only(['index', 'show'])->whereNumber('doctor');
             Route::get('rooms/options', [RoomController::class, 'options'])->name('rooms.options');
             Route::apiResource('rooms', RoomController::class)->only(['index', 'show'])->whereNumber('room');
+            Route::get('services/options', [ServiceController::class, 'options'])->name('services.options');
+            Route::apiResource('services', ServiceController::class)->only(['index', 'show'])->whereNumber('service');
             Route::get('visit-reasons/options', [VisitReasonController::class, 'options'])->name('visit-reasons.options');
             Route::apiResource('visit-reasons', VisitReasonController::class)->only(['index', 'show'])->whereNumber('visit_reason');
 
@@ -45,6 +48,7 @@ Route::prefix('v1')->group(function () {
                 Route::get('doctors/linkable-users', [DoctorController::class, 'linkableUsers'])->name('doctors.linkable-users');
                 Route::apiResource('doctors', DoctorController::class)->only(['store', 'update'])->whereNumber('doctor');
                 Route::apiResource('rooms', RoomController::class)->only(['store', 'update'])->whereNumber('room');
+                Route::apiResource('services', ServiceController::class)->only(['store', 'update'])->whereNumber('service');
                 Route::apiResource('visit-reasons', VisitReasonController::class)->only(['store', 'update'])->whereNumber('visit_reason');
             });
 

@@ -157,6 +157,9 @@ return [
         'user_id' => 'usuario',
         'branch_id' => 'sucursal',
         'icon' => 'ícono',
+        'description' => 'descripción',
+        'price' => 'precio',
+        'duration_minutes' => 'duración',
         'status' => 'estado',
     ],
 
