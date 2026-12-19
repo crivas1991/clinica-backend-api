@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             DepartmentSeeder::class,
             DistrictSeeder::class,
+            SpecialtySeeder::class,
             BranchSeeder::class, // development only
         ]);
     }

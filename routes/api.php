@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
 use App\Http\Controllers\Api\V1\DepartmentController;
+use App\Http\Controllers\Api\V1\DoctorController;
+use App\Http\Controllers\Api\V1\SpecialtyController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,10 +23,21 @@ Route::prefix('v1')->group(function () {
             // Catalogs: every authenticated user may read them; only catalogs.manage may change them.
             Route::get('departments', [DepartmentController::class, 'index'])->name('departments.index');
             Route::get('branches/options', [BranchController::class, 'options'])->name('branches.options');
-            Route::apiResource('branches', BranchController::class)->only(['index', 'show']);
+            Route::apiResource('branches', BranchController::class)->only(['index', 'show'])->whereNumber('branch');
+            Route::get('specialties/options', [SpecialtyController::class, 'options'])->name('specialties.options');
+            Route::apiResource('specialties', SpecialtyController::class)->only(['index', 'show'])->whereNumber('specialty');
+            Route::get('doctors/options', [DoctorController::class, 'options'])->name('doctors.options');
+            Route::apiResource('doctors', DoctorController::class)->only(['index', 'show'])->whereNumber('doctor');
+
+            Route::post('doctors/external', [DoctorController::class, 'storeExternal'])
+                ->middleware('permission:doctors.refer')
+                ->name('doctors.external');
 
             Route::middleware('permission:catalogs.manage')->group(function () {
-                Route::apiResource('branches', BranchController::class)->only(['store', 'update']);
+                Route::apiResource('branches', BranchController::class)->only(['store', 'update'])->whereNumber('branch');
+                Route::apiResource('specialties', SpecialtyController::class)->only(['store', 'update'])->whereNumber('specialty');
+                Route::get('doctors/linkable-users', [DoctorController::class, 'linkableUsers'])->name('doctors.linkable-users');
+                Route::apiResource('doctors', DoctorController::class)->only(['store', 'update'])->whereNumber('doctor');
             });
 
             // Users module: administrators only.

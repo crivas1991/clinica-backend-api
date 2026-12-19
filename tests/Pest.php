@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+use Database\Factories\UserFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,4 +21,16 @@ function loginAs(string $email, string $password): string
     app('auth')->forgetGuards();
 
     return $response->json('token');
+}
+
+/**
+ * Creates an active user with the given role (password already changed) and returns a token.
+ * Roles must be seeded first (RoleSeeder).
+ */
+function tokenForRole(string $role): string
+{
+    $user = User::factory()->create(['must_change_password' => false]);
+    $user->assignRole($role);
+
+    return loginAs($user->email, UserFactory::PASSWORD);
 }
