@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Catalogs;
 
 use App\Models\Specialty;
+use App\Rules\UniqueIgnoringCase;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -31,16 +32,7 @@ class SpecialtyRequest extends FormRequest
         $specialty = $this->route('specialty');
 
         return [
-            // Unique ignoring case: "Pediatría" and "pediatría" are the same specialty.
-            'name' => ['required', 'string', 'min:3', 'max:100', function (string $attribute, mixed $value, \Closure $fail) use ($specialty) {
-                $exists = Specialty::query()
-                    ->whereRaw('lower(name) = ?', [mb_strtolower((string) $value)])
-                    ->when($specialty, fn ($query) => $query->whereKeyNot($specialty->id))
-                    ->exists();
-                if ($exists) {
-                    $fail('Ya existe una especialidad con ese nombre.');
-                }
-            }],
+            'name' => ['required', 'string', 'min:3', 'max:100', new UniqueIgnoringCase('specialties', ignoreId: $specialty?->id, message: 'Ya existe una especialidad con ese nombre.')],
             'is_primary_care' => ['required', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:999'],
             'is_active' => [$specialty ? 'required' : 'prohibited', 'boolean'],

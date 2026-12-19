@@ -17,7 +17,9 @@ class DatabaseSeeder extends Seeder
             DepartmentSeeder::class,
             DistrictSeeder::class,
             SpecialtySeeder::class,
+            VisitReasonSeeder::class,
             BranchSeeder::class, // development only
+            RoomSeeder::class, // development only
         ]);
     }
 }

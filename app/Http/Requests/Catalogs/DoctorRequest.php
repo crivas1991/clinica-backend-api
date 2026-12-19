@@ -4,9 +4,9 @@ namespace App\Http\Requests\Catalogs;
 
 use App\Enums\DoctorType;
 use App\Enums\RoleName;
+use App\Http\Requests\Catalogs\Concerns\CatalogRules;
 use App\Models\Doctor;
 use App\Models\User;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -19,6 +19,8 @@ use Illuminate\Validation\Rule;
  */
 class DoctorRequest extends FormRequest
 {
+    use CatalogRules;
+
     public function authorize(): bool
     {
         return $this->user()?->can('catalogs.manage') ?? false;
@@ -53,9 +55,7 @@ class DoctorRequest extends FormRequest
             // Active specialty, or the one the doctor already has (it may have been deactivated since).
             'specialty_id' => [
                 Rule::requiredIf($isInternal), 'nullable', 'integer',
-                Rule::exists('specialties', 'id')->where(fn (Builder $query) => $query
-                    ->where('is_active', true)
-                    ->when($doctor?->specialty_id, fn (Builder $query, int $current) => $query->orWhere('id', $current))),
+                self::activeOrCurrent('specialties', $doctor?->specialty_id),
             ],
             'license_number' => ['nullable', 'string', 'max:30', 'regex:/^[A-Z0-9-]+$/', Rule::unique('doctors', 'license_number')->ignore($doctor)],
             'phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+\-\s()]+$/'],

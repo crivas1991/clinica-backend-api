@@ -156,6 +156,7 @@ return [
         'license_number' => 'número de junta',
         'user_id' => 'usuario',
         'branch_id' => 'sucursal',
+        'icon' => 'ícono',
         'status' => 'estado',
     ],
 
