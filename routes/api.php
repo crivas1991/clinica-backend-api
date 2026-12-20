@@ -2,8 +2,12 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
+use App\Http\Controllers\Api\V1\CatalogOptionsController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
+use App\Http\Controllers\Api\V1\DocumentTypeController;
+use App\Http\Controllers\Api\V1\InsurerController;
+use App\Http\Controllers\Api\V1\ReferralSourceController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\ServiceController;
 use App\Http\Controllers\Api\V1\SpecialtyController;
@@ -35,6 +39,13 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('rooms', RoomController::class)->only(['index', 'show'])->whereNumber('room');
             Route::get('services/options', [ServiceController::class, 'options'])->name('services.options');
             Route::apiResource('services', ServiceController::class)->only(['index', 'show'])->whereNumber('service');
+            Route::get('catalog-options', CatalogOptionsController::class)->name('catalog-options');
+            Route::get('document-types/options', [DocumentTypeController::class, 'options'])->name('document-types.options');
+            Route::apiResource('document-types', DocumentTypeController::class)->only(['index', 'show'])->whereNumber('document_type');
+            Route::get('insurers/options', [InsurerController::class, 'options'])->name('insurers.options');
+            Route::apiResource('insurers', InsurerController::class)->only(['index', 'show'])->whereNumber('insurer');
+            Route::get('referral-sources/options', [ReferralSourceController::class, 'options'])->name('referral-sources.options');
+            Route::apiResource('referral-sources', ReferralSourceController::class)->only(['index', 'show'])->whereNumber('referral_source');
             Route::get('visit-reasons/options', [VisitReasonController::class, 'options'])->name('visit-reasons.options');
             Route::apiResource('visit-reasons', VisitReasonController::class)->only(['index', 'show'])->whereNumber('visit_reason');
 
@@ -49,6 +60,9 @@ Route::prefix('v1')->group(function () {
                 Route::apiResource('doctors', DoctorController::class)->only(['store', 'update'])->whereNumber('doctor');
                 Route::apiResource('rooms', RoomController::class)->only(['store', 'update'])->whereNumber('room');
                 Route::apiResource('services', ServiceController::class)->only(['store', 'update'])->whereNumber('service');
+                Route::apiResource('document-types', DocumentTypeController::class)->only(['store', 'update'])->whereNumber('document_type');
+                Route::apiResource('insurers', InsurerController::class)->only(['store', 'update'])->whereNumber('insurer');
+                Route::apiResource('referral-sources', ReferralSourceController::class)->only(['store', 'update'])->whereNumber('referral_source');
                 Route::apiResource('visit-reasons', VisitReasonController::class)->only(['store', 'update'])->whereNumber('visit_reason');
             });
 

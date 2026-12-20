@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
             SpecialtySeeder::class,
             VisitReasonSeeder::class,
             ServiceSeeder::class,
+            DocumentTypeSeeder::class,
+            InsurerSeeder::class,
+            ReferralSourceSeeder::class,
             BranchSeeder::class, // development only
             RoomSeeder::class, // development only
         ]);

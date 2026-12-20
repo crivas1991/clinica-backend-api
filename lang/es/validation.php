@@ -160,6 +160,10 @@ return [
         'description' => 'descripción',
         'price' => 'precio',
         'duration_minutes' => 'duración',
+        'format' => 'formato',
+        'format_example' => 'ejemplo',
+        'is_default' => 'marcado por defecto',
+        'requires_detail' => 'pide detalle',
         'status' => 'estado',
     ],
 
