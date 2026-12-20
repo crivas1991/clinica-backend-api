@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\DocumentTypeController;
 use App\Http\Controllers\Api\V1\InsurerController;
+use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\ReferralSourceController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\ServiceController;
@@ -52,6 +53,12 @@ Route::prefix('v1')->group(function () {
             Route::post('doctors/external', [DoctorController::class, 'storeExternal'])
                 ->middleware('permission:doctors.refer')
                 ->name('doctors.external');
+
+            // Patients: everyone reads; admin and recepcion register and edit.
+            Route::apiResource('patients', PatientController::class)->only(['index', 'show'])->whereNumber('patient');
+            Route::middleware('permission:patients.manage')->group(function () {
+                Route::apiResource('patients', PatientController::class)->only(['store', 'update'])->whereNumber('patient');
+            });
 
             Route::middleware('permission:catalogs.manage')->group(function () {
                 Route::apiResource('branches', BranchController::class)->only(['store', 'update'])->whereNumber('branch');
