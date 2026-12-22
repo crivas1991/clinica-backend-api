@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\DocumentTypeController;
 use App\Http\Controllers\Api\V1\InsurerController;
 use App\Http\Controllers\Api\V1\PatientController;
+use App\Http\Controllers\Api\V1\PatientSettingsController;
 use App\Http\Controllers\Api\V1\ReferralSourceController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\ServiceController;
@@ -53,6 +54,12 @@ Route::prefix('v1')->group(function () {
             Route::post('doctors/external', [DoctorController::class, 'storeExternal'])
                 ->middleware('permission:doctors.refer')
                 ->name('doctors.external');
+
+            // Configuración → Pacientes: everyone reads (the patient form needs it); admin changes it.
+            Route::get('settings/patients', [PatientSettingsController::class, 'show'])->name('settings.patients.show');
+            Route::put('settings/patients', [PatientSettingsController::class, 'update'])
+                ->middleware('permission:settings.manage')
+                ->name('settings.patients.update');
 
             // Patients: everyone reads; admin and recepcion register and edit.
             Route::apiResource('patients', PatientController::class)->only(['index', 'show'])->whereNumber('patient');

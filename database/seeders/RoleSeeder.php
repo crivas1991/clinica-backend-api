@@ -17,9 +17,10 @@ class RoleSeeder extends Seeder
      * @var array<string, list<string>> role => permissions
      */
     private const ROLES = [
-        'admin' => ['users.manage', 'catalogs.manage', 'doctors.refer', 'patients.manage'],
+        'admin' => ['users.manage', 'catalogs.manage', 'doctors.refer', 'patients.manage', 'settings.manage'],
         // doctors.refer: quick creation of a referring doctor while registering a patient.
         // patients.manage: register and edit patient records (doctors only read them).
+        // settings.manage: Configuración module (admin).
         'recepcion' => ['doctors.refer', 'patients.manage'],
         'medico' => ['doctors.refer'],
     ];

@@ -93,31 +93,45 @@ class PatientController extends Controller
     /** Child tables: replaced with what the form sent (inside the caller's transaction). */
     private function saveSections(Patient $patient, PatientRequest $request): void
     {
-        $patient->primaryDoctors()->delete();
-        foreach ($request->primaryDoctors() as $specialtyId => $doctorId) {
-            $patient->primaryDoctors()->create(['specialty_id' => $specialtyId, 'doctor_id' => $doctorId]);
+        // Sections disabled in Configuración → Pacientes keep what they had.
+        if ($request->sectionEnabled('primary_doctors')) {
+            $patient->primaryDoctors()->delete();
+            foreach ($request->primaryDoctors() as $specialtyId => $doctorId) {
+                $patient->primaryDoctors()->create(['specialty_id' => $specialtyId, 'doctor_id' => $doctorId]);
+            }
         }
 
         // null = adult: the guardians stored while they were a minor are kept as history.
         $guardians = $request->guardians();
         if ($guardians !== null) {
+            // With the work phone disabled, the one already stored is kept.
+            $workPhones = $patient->guardians()->pluck('work_phone', 'relationship')->all();
             $patient->guardians()->delete();
             foreach ($guardians as $guardian) {
+                if (! $request->sectionEnabled('work_phone')) {
+                    $guardian['work_phone'] = $workPhones[$guardian['relationship']] ?? null;
+                }
                 $patient->guardians()->create($guardian);
             }
         }
 
-        $billing = $request->billing();
-        $billing === null
-            ? $patient->billingInfo()->delete()
-            : $patient->billingInfo()->updateOrCreate([], $billing);
+        if ($request->sectionEnabled('billing')) {
+            $billing = $request->billing();
+            $billing === null
+                ? $patient->billingInfo()->delete()
+                : $patient->billingInfo()->updateOrCreate([], $billing);
+        }
 
-        $insurance = $request->insurance();
-        $insurance === null
-            ? $patient->insurance()->delete()
-            : $patient->insurance()->updateOrCreate([], $insurance);
+        if ($request->sectionEnabled('insurance')) {
+            $insurance = $request->insurance();
+            $insurance === null
+                ? $patient->insurance()->delete()
+                : $patient->insurance()->updateOrCreate([], $insurance);
+        }
 
-        $patient->referralSources()->sync($request->referralSourceIds());
+        if ($request->sectionEnabled('referral_sources')) {
+            $patient->referralSources()->sync($request->referralSourceIds());
+        }
     }
 
     /**

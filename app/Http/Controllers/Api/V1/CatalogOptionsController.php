@@ -11,6 +11,7 @@ use App\Models\DocumentType;
 use App\Models\Insurer;
 use App\Models\ReferralSource;
 use App\Models\Specialty;
+use App\Support\PatientFormSettings;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -23,6 +24,8 @@ class CatalogOptionsController extends Controller
         $ordered = fn (string $model) => $model::query()->active()->orderBy('sort_order')->orderBy('name')->get();
 
         return response()->json(['data' => [
+            // Configuración → Pacientes: optional sections shown in the form.
+            'patient_form' => PatientFormSettings::all(),
             'document_types' => DocumentTypeResource::collection($ordered(DocumentType::class)),
             'insurers' => InsurerResource::collection($ordered(Insurer::class)),
             'referral_sources' => ReferralSourceResource::collection($ordered(ReferralSource::class)),

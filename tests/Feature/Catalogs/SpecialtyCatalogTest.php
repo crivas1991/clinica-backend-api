@@ -15,7 +15,7 @@ it('seeds the initial specialties idempotently, keeping admin edits', function (
     $this->seed(SpecialtySeeder::class);
 
     expect(Specialty::query()->count())->toBe(9)
-        ->and(Specialty::query()->where('is_primary_care', true)->count())->toBe(7)
+        ->and(Specialty::query()->where('is_primary_care', true)->pluck('name')->all())->toBe(['Odontología'])
         ->and(Specialty::query()->where('name', 'Pediatría')->value('sort_order'))->toBe(50);
 });
 

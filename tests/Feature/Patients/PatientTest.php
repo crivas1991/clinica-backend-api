@@ -9,6 +9,7 @@ use App\Models\Patient;
 use App\Models\ReferralSource;
 use App\Models\Specialty;
 use App\Models\User;
+use App\Support\PatientFormSettings;
 use Database\Factories\UserFactory;
 use Database\Seeders\DocumentTypeSeeder;
 use Database\Seeders\ReferralSourceSeeder;
@@ -18,6 +19,8 @@ beforeEach(function () {
     $this->seed([RoleSeeder::class, DocumentTypeSeeder::class, ReferralSourceSeeder::class]);
     $this->branch = Branch::factory()->create();
     $this->dui = DocumentType::query()->where('code', 'DUI')->sole();
+    // Every optional section on: these tests cover the full record (see PatientSettingsTest).
+    PatientFormSettings::save(array_map(fn () => true, PatientFormSettings::DEFAULTS), User::factory()->create()->id);
 });
 
 /** Receptionist assigned to the test branch. */

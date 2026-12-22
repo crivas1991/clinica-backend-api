@@ -10,6 +10,7 @@ use App\Models\Doctor;
 use App\Models\DocumentType;
 use App\Models\Patient;
 use App\Models\ReferralSource;
+use App\Support\PatientFormSettings;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
@@ -20,6 +21,9 @@ use Illuminate\Validation\Validator;
  * Register and edit a patient record (patients.manage), with all its sections in one body:
  * personal data, primary care doctors, guardians (minors only), billing, insurance and
  * "¿Cómo se enteró?".
+ *
+ * Sections disabled in Configuración → Pacientes are excluded: not validated, not required and
+ * their stored data is left untouched.
  *
  * Minors (decision 19-12-2026): the document is optional, and at least one guardian (mother,
  * father or guardian) with name, document and a phone is required. Adults: document required,
@@ -150,7 +154,7 @@ class PatientRequest extends FormRequest
         $isMinor = $this->isMinor() === true;
         $currentSources = $patient?->referralSources()->pluck('referral_sources.id')->all() ?? [];
 
-        return [
+        return $this->withoutDisabledSections([
             'first_name' => ['required', 'string', 'min:2', 'max:100'],
             'last_name' => ['required', 'string', 'min:2', 'max:100'],
             'birth_date' => ['required', 'date_format:Y-m-d', 'after_or_equal:1900-01-01', 'before_or_equal:today'],
@@ -220,7 +224,44 @@ class PatientRequest extends FormRequest
                     ->when($currentSources, fn (Builder $query) => $query->orWhereIn('id', $currentSources))),
             ],
             'referral_source_detail' => ['nullable', 'string', 'max:150'],
-        ];
+        ]);
+    }
+
+    /** Disabled options (Configuración → Pacientes): the fields of each one, by rule key prefix. */
+    private const OPTION_FIELDS = [
+        'referred_by' => ['referred_by_doctor_id'],
+        'work_phone' => ['work_phone', 'guardians.*.work_phone'],
+        'primary_doctors' => ['primary_doctors'],
+        'insurance' => ['insurance'],
+        'billing' => ['billing'],
+        'referral_sources' => ['referral_source_ids', 'referral_source_detail'],
+    ];
+
+    public function sectionEnabled(string $option): bool
+    {
+        return PatientFormSettings::enabled($option);
+    }
+
+    /**
+     * @param  array<string, mixed>  $rules
+     * @return array<string, mixed>
+     */
+    private function withoutDisabledSections(array $rules): array
+    {
+        foreach (self::OPTION_FIELDS as $option => $prefixes) {
+            if ($this->sectionEnabled($option)) {
+                continue;
+            }
+            foreach (array_keys($rules) as $key) {
+                foreach ($prefixes as $prefix) {
+                    if ($key === $prefix || str_starts_with($key, $prefix.'.')) {
+                        $rules[$key] = ['exclude'];
+                    }
+                }
+            }
+        }
+
+        return $rules;
     }
 
     /**
@@ -242,16 +283,19 @@ class PatientRequest extends FormRequest
                 $validator->errors()->add('document_number', "El número no tiene el formato de {$type->name}.{$example}");
             }
 
-            $this->validatePrimaryDoctors($validator);
+            if ($this->sectionEnabled('primary_doctors')) {
+                $this->validatePrimaryDoctors($validator);
+            }
 
+            $phones = $this->sectionEnabled('work_phone') ? self::PHONE_FIELDS : ['home_phone', 'mobile_phone'];
             foreach ($this->input('guardians') ?? [] as $index => $guardian) {
-                if (collect(self::PHONE_FIELDS)->every(fn ($field) => empty($guardian[$field]))) {
+                if (collect($phones)->every(fn ($field) => empty($guardian[$field]))) {
                     $validator->errors()->add("guardians.{$index}.mobile_phone", 'Ingrese al menos un teléfono del responsable.');
                 }
             }
 
-            $needsDetail = ReferralSource::query()
-                ->whereIn('id', $this->input('referral_source_ids', []))
+            $needsDetail = $this->sectionEnabled('referral_sources') && ReferralSource::query()
+                ->whereIn('id', (array) $this->input('referral_source_ids', []))
                 ->where('requires_detail', true)
                 ->exists();
             if ($needsDetail && ! $this->filled('referral_source_detail')) {
@@ -333,7 +377,9 @@ class PatientRequest extends FormRequest
             $data['document_number'] = null;
         }
 
-        $data['referral_source_detail'] = $this->needsReferralDetail() ? $this->validated('referral_source_detail') : null;
+        if ($this->sectionEnabled('referral_sources')) {
+            $data['referral_source_detail'] = $this->needsReferralDetail() ? $this->validated('referral_source_detail') : null;
+        }
 
         return $data;
     }
@@ -348,7 +394,7 @@ class PatientRequest extends FormRequest
      */
     public function primaryDoctors(): array
     {
-        return collect($this->validated('primary_doctors', []))
+        return collect($this->validated('primary_doctors') ?? [])
             ->mapWithKeys(fn ($item) => [(int) $item['specialty_id'] => (int) $item['doctor_id']])
             ->all();
     }
@@ -393,6 +439,6 @@ class PatientRequest extends FormRequest
      */
     public function referralSourceIds(): array
     {
-        return array_map('intval', $this->validated('referral_source_ids', []));
+        return array_map('intval', $this->validated('referral_source_ids') ?? []);
     }
 }
