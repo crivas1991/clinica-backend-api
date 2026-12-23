@@ -17,12 +17,15 @@ class RoleSeeder extends Seeder
      * @var array<string, list<string>> role => permissions
      */
     private const ROLES = [
-        'admin' => ['users.manage', 'catalogs.manage', 'doctors.refer', 'patients.manage', 'settings.manage'],
+        'admin' => ['users.manage', 'catalogs.manage', 'doctors.refer', 'patients.manage', 'settings.manage', 'clinical.view', 'odontogram.manage_any'],
         // doctors.refer: quick creation of a referring doctor while registering a patient.
         // patients.manage: register and edit patient records (doctors only read them).
         // settings.manage: Configuración module (admin).
+        // clinical.view: see every doctor's odontogram and oral assessment (doctors and admin; not reception).
+        // odontogram.manage: edit one's OWN odontogram and oral assessment (doctors, linked to a doctor record).
+        // odontogram.manage_any: edit any doctor's (admin); every change goes to the bitácora.
         'recepcion' => ['doctors.refer', 'patients.manage'],
-        'medico' => ['doctors.refer'],
+        'medico' => ['doctors.refer', 'clinical.view', 'odontogram.manage'],
     ];
 
     public function run(): void

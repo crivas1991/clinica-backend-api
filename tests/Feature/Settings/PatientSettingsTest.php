@@ -106,7 +106,7 @@ it('ignores disabled sections and keeps their stored data', function () {
         'insurance' => ['insurer_id' => 'no-válido'],
         'work_phone' => '<b>',
     ])->assertOk()
-        ->assertJsonPath('data.last_name', 'Ruiz Paz')
+        ->assertJsonPath('data.last_name', 'RUIZ PAZ')
         ->assertJsonPath('data.work_phone', '2222-0000')
         ->assertJsonPath('data.insurance.insurer.id', $insurer->id)
         ->assertJsonPath('data.billing.nrc', '123456-7')

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\DocumentTypeController;
 use App\Http\Controllers\Api\V1\InsurerController;
+use App\Http\Controllers\Api\V1\OdontogramController;
 use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\PatientSettingsController;
 use App\Http\Controllers\Api\V1\ReferralSourceController;
@@ -63,6 +64,14 @@ Route::prefix('v1')->group(function () {
 
             // Patients: everyone reads; admin and recepcion register and edit.
             Route::apiResource('patients', PatientController::class)->only(['index', 'show'])->whereNumber('patient');
+            // Odontograms, one per doctor: doctors and admin read them (reception does not); a doctor
+            // edits their own and the admin any (checked in UpdateOdontogramRequest).
+            Route::middleware('permission:clinical.view')->group(function () {
+                Route::get('patients/{patient}/odontograms', [OdontogramController::class, 'index'])->whereNumber('patient')->name('patients.odontograms.index');
+                Route::get('patients/{patient}/odontograms/{doctor}', [OdontogramController::class, 'show'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.show');
+                Route::put('patients/{patient}/odontograms/{doctor}', [OdontogramController::class, 'update'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.update');
+                Route::get('patients/{patient}/odontograms/{doctor}/history', [OdontogramController::class, 'history'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.history');
+            });
             Route::middleware('permission:patients.manage')->group(function () {
                 Route::apiResource('patients', PatientController::class)->only(['store', 'update'])->whereNumber('patient');
             });

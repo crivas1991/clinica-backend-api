@@ -92,7 +92,7 @@ it('registers an adult with every section and correlative record numbers', funct
     $first = $response->json('data.record_number');
     expect($first)->toBeInt()->toBeGreaterThan(0);
 
-    $response->assertJsonPath('data.first_name', 'Carmen Elena')
+    $response->assertJsonPath('data.first_name', 'CARMEN ELENA')
         ->assertJsonPath('data.email', 'carmen@example.com')
         ->assertJsonPath('data.is_minor', false)
         ->assertJsonPath('data.document_type.code', 'DUI')
@@ -222,7 +222,7 @@ it('edits a patient replacing its sections', function () {
         'last_name' => 'López de Pérez', 'insurance' => null, 'billing' => ['nrc' => null],
     ]))->except('registered_branch_id')->all())
         ->assertOk()
-        ->assertJsonPath('data.last_name', 'López de Pérez')
+        ->assertJsonPath('data.last_name', 'LÓPEZ DE PÉREZ')
         ->assertJsonPath('data.insurance', null)
         ->assertJsonPath('data.billing', null)
         ->assertJsonPath('data.record_number', $number);
@@ -253,14 +253,14 @@ it('searches by name without accents, record number, document, phone and guardia
     $search = fn (string $q) => $this->withToken($doctor)->getJson('/api/v1/patients?q='.urlencode($q))->assertOk()->json('data.*.full_name');
 
     expect($this->withToken($doctor)->getJson('/api/v1/patients')->json('data.0.record_number'))->toBe($luis)
-        ->and($search('maria nunez'))->toBe(['María José Núñez'])
-        ->and($search('NUNEZ MARIA'))->toBe(['María José Núñez'])
+        ->and($search('maria nunez'))->toBe(['MARÍA JOSÉ NÚÑEZ'])
+        ->and($search('NUNEZ MARIA'))->toBe(['MARÍA JOSÉ NÚÑEZ'])
         // An exact record number comes first (other rows may contain those digits in a document).
-        ->and($search((string) $sofia)[0])->toBe('Sofía Ramos')
-        ->and($search('11111111-1'))->toBe(['Luis Gómez'])
-        ->and($search('7555'))->toBe(['Sofía Ramos'])
-        ->and($search('99999999'))->toBe(['Sofía Ramos'])
-        ->and($search('7333-4444'))->toBe(['Sofía Ramos'])
+        ->and($search((string) $sofia)[0])->toBe('SOFÍA RAMOS')
+        ->and($search('11111111-1'))->toBe(['LUIS GÓMEZ'])
+        ->and($search('7555'))->toBe(['SOFÍA RAMOS'])
+        ->and($search('99999999'))->toBe(['SOFÍA RAMOS'])
+        ->and($search('7333-4444'))->toBe(['SOFÍA RAMOS'])
         ->and($search('100%'))->toBe([]);
 });
 
@@ -276,4 +276,12 @@ it('lets every role read but only admin and recepcion write', function () {
 it('requires authentication', function () {
     $this->getJson('/api/v1/patients')->assertUnauthorized();
     $this->postJson('/api/v1/patients', [])->assertUnauthorized();
+});
+
+it('stores the patient names in capitals', function () {
+    $this->withToken(patientDeskToken())->postJson('/api/v1/patients', adultPayload(['first_name' => '  maría josé ', 'last_name' => 'Núñez peña']))
+        ->assertCreated()
+        ->assertJsonPath('data.first_name', 'MARÍA JOSÉ')
+        ->assertJsonPath('data.last_name', 'NÚÑEZ PEÑA')
+        ->assertJsonPath('data.full_name', 'MARÍA JOSÉ NÚÑEZ PEÑA');
 });

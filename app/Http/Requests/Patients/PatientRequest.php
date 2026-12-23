@@ -56,6 +56,8 @@ class PatientRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $text = fn ($value) => self::cleanText($value);
+        // Patient names are stored in capitals (decision 22-12-2026), accents and ñ included.
+        $upper = fn ($value) => is_string($clean = $text($value)) ? mb_strtoupper($clean, 'UTF-8') : $clean;
         $email = fn ($value) => is_string($value) ? (mb_strtolower(trim($value)) ?: null) : $value;
         $document = fn ($value) => is_string($value) ? Patient::normalizeDocument($value) : $value;
 
@@ -83,8 +85,8 @@ class PatientRequest extends FormRequest
         };
 
         $this->merge([
-            'first_name' => $text($this->input('first_name')),
-            'last_name' => $text($this->input('last_name')),
+            'first_name' => $upper($this->input('first_name')),
+            'last_name' => $upper($this->input('last_name')),
             'address' => $text($this->input('address')),
             'document_number' => $this->documentNumber($document($this->input('document_number'))),
             'email' => $email($this->input('email')),

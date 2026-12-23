@@ -203,6 +203,22 @@ class Patient extends Model
     }
 
     /**
+     * @return HasMany<OdontogramMark, $this>
+     */
+    public function odontogramMarks(): HasMany
+    {
+        return $this->hasMany(OdontogramMark::class);
+    }
+
+    /**
+     * @return HasMany<OralAssessment, $this>
+     */
+    public function oralAssessments(): HasMany
+    {
+        return $this->hasMany(OralAssessment::class);
+    }
+
+    /**
      * @return BelongsToMany<ReferralSource, $this>
      */
     public function referralSources(): BelongsToMany
