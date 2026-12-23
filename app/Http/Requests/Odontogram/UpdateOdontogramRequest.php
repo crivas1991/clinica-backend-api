@@ -9,6 +9,7 @@ use App\Enums\TartarLevel;
 use App\Enums\ToothSurface;
 use App\Models\Doctor;
 use App\Models\User;
+use App\Support\ClinicalAccess;
 use App\Support\Teeth;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -29,8 +30,7 @@ class UpdateOdontogramRequest extends FormRequest
 
     public static function canEdit(User $user, Doctor $doctor): bool
     {
-        return $user->can('odontogram.manage_any')
-            || ($user->can('odontogram.manage') && $user->doctor?->id === $doctor->id);
+        return ClinicalAccess::canEdit($user, $doctor);
     }
 
     protected function prepareForValidation(): void

@@ -211,6 +211,22 @@ class Patient extends Model
     }
 
     /**
+     * @return HasOne<MedicalBackground, $this>
+     */
+    public function medicalBackground(): HasOne
+    {
+        return $this->hasOne(MedicalBackground::class);
+    }
+
+    /**
+     * @return HasMany<ClinicalRecord, $this>
+     */
+    public function clinicalRecords(): HasMany
+    {
+        return $this->hasMany(ClinicalRecord::class);
+    }
+
+    /**
      * @return HasMany<OralAssessment, $this>
      */
     public function oralAssessments(): HasMany

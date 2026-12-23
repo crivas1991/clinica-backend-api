@@ -3,10 +3,12 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
 use App\Http\Controllers\Api\V1\CatalogOptionsController;
+use App\Http\Controllers\Api\V1\ClinicalRecordController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\DocumentTypeController;
 use App\Http\Controllers\Api\V1\InsurerController;
+use App\Http\Controllers\Api\V1\MedicalBackgroundController;
 use App\Http\Controllers\Api\V1\OdontogramController;
 use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\PatientSettingsController;
@@ -71,6 +73,18 @@ Route::prefix('v1')->group(function () {
                 Route::get('patients/{patient}/odontograms/{doctor}', [OdontogramController::class, 'show'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.show');
                 Route::put('patients/{patient}/odontograms/{doctor}', [OdontogramController::class, 'update'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.update');
                 Route::get('patients/{patient}/odontograms/{doctor}/history', [OdontogramController::class, 'history'])->whereNumber(['patient', 'doctor'])->name('patients.odontograms.history');
+
+                // Antecedentes: shared by every doctor.
+                Route::get('patients/{patient}/medical-background', [MedicalBackgroundController::class, 'show'])->whereNumber('patient')->name('patients.medical-background.show');
+                Route::put('patients/{patient}/medical-background', [MedicalBackgroundController::class, 'update'])
+                    ->whereNumber('patient')
+                    ->middleware('permission:medical_background.manage')
+                    ->name('patients.medical-background.update');
+
+                // Cuadro clínico, one per doctor (index = "Historial clínico"); edit checked in the request.
+                Route::get('patients/{patient}/clinical-records', [ClinicalRecordController::class, 'index'])->whereNumber('patient')->name('patients.clinical-records.index');
+                Route::get('patients/{patient}/clinical-records/{doctor}', [ClinicalRecordController::class, 'show'])->whereNumber(['patient', 'doctor'])->name('patients.clinical-records.show');
+                Route::put('patients/{patient}/clinical-records/{doctor}', [ClinicalRecordController::class, 'update'])->whereNumber(['patient', 'doctor'])->name('patients.clinical-records.update');
             });
             Route::middleware('permission:patients.manage')->group(function () {
                 Route::apiResource('patients', PatientController::class)->only(['store', 'update'])->whereNumber('patient');

@@ -245,8 +245,9 @@ class OdontogramController extends Controller
             ? OralAssessment::query()->with('updater:id,name')->where('patient_id', $patient->id)->where('doctor_id', $doctor->id)->first()
             : null;
 
+        // Only the odontogram's own saves (the same bitácora also holds the cuadro clínico).
         $lastChange = ClinicalAuditLog::query()->with('user:id,name')
-            ->where('patient_id', $patient->id)->where('doctor_id', $doctor->id)
+            ->where('patient_id', $patient->id)->where('doctor_id', $doctor->id)->where('action', 'odontogram.updated')
             ->orderByDesc('created_at')->orderByDesc('id')->first();
 
         $canEdit = UpdateOdontogramRequest::canEdit($user, $doctor);
