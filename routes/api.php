@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
+use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\CatalogOptionsController;
 use App\Http\Controllers\Api\V1\ClinicalRecordController;
 use App\Http\Controllers\Api\V1\DepartmentController;
@@ -66,6 +67,22 @@ Route::prefix('v1')->group(function () {
 
             // Patients: everyone reads; admin and recepcion register and edit.
             Route::apiResource('patients', PatientController::class)->only(['index', 'show'])->whereNumber('patient');
+            // Presupuestos (per patient and doctor): every role reads them (reception too); the
+            // controller checks who edits (owner doctor or admin) and who registers abonos (owner).
+            Route::middleware('permission:budgets.view')->group(function () {
+                Route::get('patients/{patient}/budgets', [BudgetController::class, 'index'])->whereNumber('patient')->name('patients.budgets.index');
+                Route::post('patients/{patient}/budgets/{doctor}', [BudgetController::class, 'store'])->whereNumber(['patient', 'doctor'])->name('patients.budgets.store');
+                Route::get('budgets/{budget}', [BudgetController::class, 'show'])->whereNumber('budget')->name('budgets.show');
+                Route::scopeBindings()->group(function () {
+                    Route::post('budgets/{budget}/items', [BudgetController::class, 'addItem'])->whereNumber('budget')->name('budgets.items.store');
+                    Route::put('budgets/{budget}/items/{item}', [BudgetController::class, 'updateItem'])->whereNumber(['budget', 'item'])->name('budgets.items.update');
+                    Route::delete('budgets/{budget}/items/{item}', [BudgetController::class, 'removeItem'])->whereNumber(['budget', 'item'])->name('budgets.items.destroy');
+                    Route::post('budgets/{budget}/payments', [BudgetController::class, 'addPayment'])->whereNumber('budget')->name('budgets.payments.store');
+                    Route::post('budgets/{budget}/payments/{payment}/void', [BudgetController::class, 'voidPayment'])->whereNumber(['budget', 'payment'])->name('budgets.payments.void');
+                });
+                Route::post('budgets/{budget}/close', [BudgetController::class, 'close'])->whereNumber('budget')->name('budgets.close');
+            });
+
             // Odontograms, one per doctor: doctors and admin read them (reception does not); a doctor
             // edits their own and the admin any (checked in UpdateOdontogramRequest).
             Route::middleware('permission:clinical.view')->group(function () {

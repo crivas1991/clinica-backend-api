@@ -19,6 +19,12 @@ final class ClinicalAccess
             || ($user->can('odontogram.manage') && $user->doctor?->id === $doctor->id);
     }
 
+    /** Only the doctor themself (e.g. registering abonos, decision 22-12-2026). */
+    public static function isOwner(User $user, Doctor $doctor): bool
+    {
+        return $user->can('odontogram.manage') && $user->doctor?->id === $doctor->id;
+    }
+
     /** The user's own internal doctor record, if any. */
     public static function ownDoctor(User $user): ?Doctor
     {
