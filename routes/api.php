@@ -5,14 +5,17 @@ use App\Http\Controllers\Api\V1\BranchController;
 use App\Http\Controllers\Api\V1\BudgetController;
 use App\Http\Controllers\Api\V1\CatalogOptionsController;
 use App\Http\Controllers\Api\V1\ClinicalRecordController;
+use App\Http\Controllers\Api\V1\ClinicProfileController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DoctorController;
 use App\Http\Controllers\Api\V1\DocumentTypeController;
 use App\Http\Controllers\Api\V1\InsurerController;
 use App\Http\Controllers\Api\V1\MedicalBackgroundController;
+use App\Http\Controllers\Api\V1\MedicationController;
 use App\Http\Controllers\Api\V1\OdontogramController;
 use App\Http\Controllers\Api\V1\PatientController;
 use App\Http\Controllers\Api\V1\PatientSettingsController;
+use App\Http\Controllers\Api\V1\PrescriptionController;
 use App\Http\Controllers\Api\V1\ReferralSourceController;
 use App\Http\Controllers\Api\V1\RoomController;
 use App\Http\Controllers\Api\V1\ServiceController;
@@ -52,6 +55,10 @@ Route::prefix('v1')->group(function () {
             Route::apiResource('insurers', InsurerController::class)->only(['index', 'show'])->whereNumber('insurer');
             Route::get('referral-sources/options', [ReferralSourceController::class, 'options'])->name('referral-sources.options');
             Route::apiResource('referral-sources', ReferralSourceController::class)->only(['index', 'show'])->whereNumber('referral_source');
+            Route::get('medications/options', [MedicationController::class, 'options'])->name('medications.options');
+            Route::apiResource('medications', MedicationController::class)->only(['index', 'show'])->whereNumber('medication');
+            // Created by the admin or, from a receta, by a doctor (checked in MedicationRequest).
+            Route::post('medications', [MedicationController::class, 'store'])->name('medications.store');
             Route::get('visit-reasons/options', [VisitReasonController::class, 'options'])->name('visit-reasons.options');
             Route::apiResource('visit-reasons', VisitReasonController::class)->only(['index', 'show'])->whereNumber('visit_reason');
 
@@ -64,6 +71,12 @@ Route::prefix('v1')->group(function () {
             Route::put('settings/patients', [PatientSettingsController::class, 'update'])
                 ->middleware('permission:settings.manage')
                 ->name('settings.patients.update');
+
+            // Configuración → Datos de la clínica: everyone reads (printing); admin changes it.
+            Route::get('settings/clinic', [ClinicProfileController::class, 'show'])->name('settings.clinic.show');
+            Route::put('settings/clinic', [ClinicProfileController::class, 'update'])
+                ->middleware('permission:settings.manage')
+                ->name('settings.clinic.update');
 
             // Patients: everyone reads; admin and recepcion register and edit.
             Route::apiResource('patients', PatientController::class)->only(['index', 'show'])->whereNumber('patient');
@@ -102,6 +115,11 @@ Route::prefix('v1')->group(function () {
                 Route::get('patients/{patient}/clinical-records', [ClinicalRecordController::class, 'index'])->whereNumber('patient')->name('patients.clinical-records.index');
                 Route::get('patients/{patient}/clinical-records/{doctor}', [ClinicalRecordController::class, 'show'])->whereNumber(['patient', 'doctor'])->name('patients.clinical-records.show');
                 Route::put('patients/{patient}/clinical-records/{doctor}', [ClinicalRecordController::class, 'update'])->whereNumber(['patient', 'doctor'])->name('patients.clinical-records.update');
+
+                // Recetas: doctors and admin read them; only a doctor issues one (checked in the request).
+                Route::get('patients/{patient}/prescriptions', [PrescriptionController::class, 'index'])->whereNumber('patient')->name('patients.prescriptions.index');
+                Route::post('patients/{patient}/prescriptions', [PrescriptionController::class, 'store'])->whereNumber('patient')->name('patients.prescriptions.store');
+                Route::get('prescriptions/{prescription}', [PrescriptionController::class, 'show'])->whereNumber('prescription')->name('prescriptions.show');
             });
             Route::middleware('permission:patients.manage')->group(function () {
                 Route::apiResource('patients', PatientController::class)->only(['store', 'update'])->whereNumber('patient');
@@ -118,6 +136,7 @@ Route::prefix('v1')->group(function () {
                 Route::apiResource('insurers', InsurerController::class)->only(['store', 'update'])->whereNumber('insurer');
                 Route::apiResource('referral-sources', ReferralSourceController::class)->only(['store', 'update'])->whereNumber('referral_source');
                 Route::apiResource('visit-reasons', VisitReasonController::class)->only(['store', 'update'])->whereNumber('visit_reason');
+                Route::put('medications/{medication}', [MedicationController::class, 'update'])->whereNumber('medication')->name('medications.update');
             });
 
             // Users module: administrators only.
